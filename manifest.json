@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "FocusGame Extension",
+  "version": "0.1",
+  "description": "A browser game overlay with login and backend communication.",
+  "icons": {
+    "128": "assets/icon128.png"
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "128": "assets/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["styles/content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["game/game.html", "styles/game.css", "game/game.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "host_permissions": ["https://your-backend.com/*"]
+}

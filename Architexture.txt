@@ -1,0 +1,72 @@
+# Architecture
+          ┌───────────────────────┐
+          │        Website        │
+          │  - Signup / Login UI  │
+          │  - Purchases          │
+          │  - Account settings   │
+          └─────────▲─────────────┘
+                    │
+          (redirect / auth tokens)
+                    │
+          ┌─────────┴───────────┐
+          │   Extension Backend │
+          │ (Your API + DB)     │
+          │ - Auth validation   │
+          │ - Game state sync   │
+          │ - Purchases sync    │
+          │ - Leaderboards etc. │
+          └─────────▲───────────┘
+                    │ HTTPS API
+────────────────────┼──────────────────────────────
+      Browser       │         Extension
+────────────────────┼──────────────────────────────
+                    │
+          ┌─────────┴───────────┐
+          │ Background Service  │
+          │   Worker (MV3)      │
+          │ - Holds game state  │
+          │ - Runs core loop    │
+          │ - Communicates with │
+          │   backend (fetch)   │
+          │ - Stores tokens     │
+          └─────────▲───────────┘
+                    │
+         Messages   │   chrome.runtime.sendMessage
+   ┌────────────────┴─────────────┐
+   │                              │
+┌──┴───────────────┐      ┌───────┴─────────────┐
+│ Content Scripts   │      │ Browser Action /    │
+│ - Inject UI into  │      │ Popup (Toolbar btn) │
+│   every tab       │      │ - Quick controls    │
+│ - Show/hide game  │      │ - Toggle visibility │
+│ - Forward user    │      │ - Login status      │
+│   inputs to BG    │      └─────────────────────┘
+└───────────────────┘
+   │ Injected DOM
+   ▼
+[ Game UI Overlay ]
+ - Visible on all tabs
+ - Hides when toggled
+ - Talks to background
+
+
+
+🔑 Flow Highlights
+
+Auth
+- User signs up & buys stuff on website.
+- Extension only logs in (stores token in background).
+
+Game Loop
+- Core game logic runs once in background service worker.
+- UI overlay is injected per tab, but just mirrors state.
+- Backend Sync
+- Background periodically syncs progress, scores, purchases with your API.
+
+UI & Controls
+- Toolbar button (popup) for quick toggle/login/logout.
+- Content script overlay for game visibility.
+
+Purchases
+- Always routed through the website (keeps you store-policy-compliant).
+- Extension just checks entitlements from backend.

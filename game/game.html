@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Game Overlay</title>
+    <link rel="stylesheet" href="styles/game.css">
+</head>
+
+<body>
+    <div id="game-root">
+        <p>🎮 Persistent Game Overlay</p>
+        <div id="focus-btn-container">
+            <button id="focus-btn">Focus</button>
+        </div>
+        <div id="focus-setup" style="display: none;">
+            <div id="focus-time-display">25:00</div>
+            <input type="range" id="focus-slider" min="5" max="60" value="25">
+            <div>
+                <button id="focus-start-btn">Start</button>
+                <button id="focus-back-btn">Back</button>
+            </div>
+        </div>
+        <div id="timer-container" style="display: none;">
+            <span id="timer-display">25:00</span>
+            <button id="reset-timer">Reset</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+
+</html>
